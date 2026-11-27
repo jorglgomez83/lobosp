@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Sociedad Tiro y Gimnasia</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header" id="inicio">
+        <div class="menu container">
+            <a href="#inicio" class="logo"><img src="img/logo.png" alt="Logo del Club Sociedad Tiro y Gimnasia"></a>
+            <button class="menu-toggle" id="btn-menu" aria-label="Abrir menú">☰</button>
+            <nav id="nav-principal">
+                <ul class="menu-horizontal">
+                    <li><a href="#inicio">INICIO</a></li>
+                    <li><details><summary>EL CLUB ▾</summary><ul class="menu-vertical"><li><a href="#historia">Historia</a></li><li><a href="#autoridades">Autoridades</a></li><li><a href="#campodejuego">Campo de Juego</a></li><li><a href="#noticias">Noticias</a></li></ul></details></li>
+                    <li><details><summary>FÚTBOL ▾</summary><ul class="menu-vertical"><li><a href="#fprimera">Primera División</a></li><li><a href="#cuartadiv">Reserva / 4.ª División</a></li><li><a href="#finfantil">Fútbol Infantil</a></li><li><a href="#Ffemenino">Fútbol Femenino</a></li><li><a href="#copajujuy">Copa Jujuy</a></li></ul></details></li>
+                    <li><a href="#patin">PATÍN</a></li>
+                    <li><details><summary>DISCIPLINAS ▾</summary><ul class="menu-vertical"><li><a href="#voley">Vóley</a></li><li><a href="#boxeo">Boxeo</a></li><li><a href="#gartistica">Gimnasia Artística</a></li><li><a href="#newcom">New Com</a></li></ul></details></li>
+                    <li><details><summary>EL FORTÍN ▾</summary><ul class="menu-vertical"><li><a href="#reuinformacion">Reuniones e Información</a></li><li><a href="#hinchada">La Hinchada</a></li><li><a href="#jsolidaria">Jornada Solidaria</a></li></ul></details></li>
+                    <li><details><summary>SERVICIOS ▾</summary><ul class="menu-vertical"><li><a href="#sintetica">Cancha Sintética</a></li><li><a href="#localalquiler">Salones</a></li><li><a href="#pileta">Buffet</a></li><li><a href="#gimnasio">Gimnasio</a></li><li><a href="#pileta">Pileta</a></li></ul></details></li>
+                    <li><a href="#tienda">TIENDA</a></li>
+                    <li><a href="https://wa.me" target="_blank" rel="noopener noreferrer">CONTACTO</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay">
+            <h1>Club Sociedad Tiro y Gimnasia</h1>
+            <p>Pasión, historia y deporte en San Pedro de Jujuy desde 1914</p>
+        </div>
+    </section>
+
+    <section class="contenido container" id="noticias">
+        <main class="noticias">
+            <h2 class="titulo-seccion">ÚLTIMAS NOTICIAS Y ACTIVIDADES</h2>
+            <div id="contenedor-noticias" class="grid-noticias"></div>
+        </main>
+        <aside class="auspiciantes">
+            <h2 class="titulo-seccion">AUSPICIANTES</h2>
+            <div id="contenedor-auspiciantes"></div>
+        </aside>
+    </section>
+
+    <div id="visor-modal" class="visor-modal" aria-hidden="true">
+        <button id="cerrar-visor" class="cerrar-visor" aria-label="Cerrar imagen">&times;</button>
+        <img id="imagen-ampliada" src="" alt="Vista ampliada">
+    </div>
+
+    <footer class="footer-club" id="contacto">
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="club-brand">
+                    <img src="img/logo.png" alt="Escudo Club Sociedad Tiro y Gimnasia" class="club-logo">
+                    <div><h3>Club Soc. Tiro y Gimnasia</h3><p class="fundacion">Fundado en 1914</p></div>
+                </div>
+                <p class="contact-text">📍 Miguel Angel Soria 265, 4500 San Pedro de Jujuy, Argentina</p>
+                <p class="contact-text">✉️ clubtiroygimnasia@gmail.com</p>
+                <p class="contact-text">📞 +54 9 3888 42-0282</p>
+            </div>
+            <div class="footer-col">
+                <h4>Secciones</h4>
+                <ul class="footer-links">
+                    <li><a href="#inicio">Inicio</a></li><li><a href="#historia">El Club</a></li><li><a href="#fprimera">Fútbol</a></li><li><a href="#patin">Patín</a></li><li><a href="#voley">Disciplinas</a></li><li><a href="#hinchada">El Fortín</a></li><li><a href="#sintetica">Servicios</a></li><li><a href="#tienda">Tienda</a></li><li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Nos acompañan</h4>
+                <div id="footer-sponsors" class="sponsors-grid"></div>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Club Sociedad Tiro y Gimnasia. Todos los derechos reservados.</p></div>
+    </footer>
+    <script>
+        const NOTICIAS = [
+            { id: "autoridades", categoria: "El Club", titulo: "Nueva Comisión Directiva en Sociedad de Tiro y Gimnasia", imagenes: ["img/comisionnueva.jpg"], texto: "Nueva etapa con Fabián Miguelez (Presidente), Sergio Juarez (Vicepresidente), Adriana Barba (Secretaria), Carolina Cruz (Pro Secretaria), Beatriz Correa (Tesorera), Virginia Romero (Pro Tesorera) y Carolina Moisés (Vocal 1ra).", destacado: true },
+            { id: "historia", categoria: "El Club", titulo: "112 Años de Historia y Pasión", imagenes: ["img/historia.jpg", "img/112A.jpg"], texto: "Fundado el 14 de junio de 1914 en el antiguo Teatro Mitre de San Pedro.", destacado: true },
+            { id: "campodejuego", categoria: "El Club", titulo: "El Campo de Juego", imagenes: ["img/cancha11.jpg"], texto: "\"El Fortín del Barrio Belgrano: donde la pasión, la historia y la emoción se viven desde 1914.\"" },
+            { id: "fprimera", categoria: "Fútbol", titulo: "Cuerpo Técnico y Primera División | Torneo Apertura", imagenes: ["img/cuerpotecnico_apertura.jfif", "img/primeradiv.jfif"], texto: "DT: Manolo \"Pato\" Solís | Ayudante: Sebastián Enciso | PF: Esteban Noseda | Entrenador de arquero: Federico Romero." },
+            { id: "cuartadiv", categoria: "Fútbol", titulo: "4ta División | ¡RESERVA!", imagenes: ["img/4ta2026.jfif"], texto: "Plantel de Cuarta División representando nuestros colores." },
+            { id: "finfantil", categoria: "Fútbol", titulo: "Fútbol Infantil - Nuestro Semillero", imagenes: ["img/finfantil_pret.jfif"], texto: "Pretemporada 2027 para los más chicos." },
+            { id: "Ffemenino", categoria: "Fútbol", titulo: "Primera Femenina | Lobitas", imagenes: ["img/primfemenina.jfif"], texto: "Gran campaña del equipo femenino." },
+            { id: "copajujuy", categoria: "Fútbol", titulo: "Copa Jujuy Energía Viva", imagenes: ["img/copajujuyfem.jpg"], texto: "Encuentro en estadio “La Tablada” controlado por Alexis Balderrama." },
+            { id: "patin", categoria: "Patín", titulo: "Selene Miy Campeona Sudamericana", imagenes: ["img/sele.jpg", "img/patinartistico.jfif"], texto: "Campeona Sudamericana de Patinaje Artístico en Brasil 2026.", botonTexto: "Leer nota completa →", botonLink: "https://todojujuy.com" },
+            { id: "boxeo", categoria: "Disciplinas", titulo: "Noche de Boxeo y Homenaje en El Fortín", imagenes: ["img/boxeo.jfif", "img/irigoitia.jpg"], texto: "8 peleas por @copajujuyenergiaviva y homenaje a Alfonso Irigoitia." },
+            { id: "gartistica", categoria: "Disciplinas", titulo: "Gimnasia Artística", imagenes: ["img/sintetica2.jpg"], texto: "Días y horarios a consultar.", botonTexto: "Consultar por WhatsApp", botonLink: "https://wa.me", esWhatsapp: true },
+            { id: "newcom", categoria: "Disciplinas", titulo: "New Com - En Desarrollo", imagenes: ["img/presidenteb.jpg"], texto: "Días y horarios a consultar." },
+            { id: "gimnasio", categoria: "Servicios", titulo: "Gimnasio - En Desarrollo", imagenes: ["img/presidenteb.jpg"], texto: "Consultar días y horarios." },
+            { id: "reuinformacion", categoria: "El Fortín", titulo: "Torneo Interprovincial y Recuperación de Cancha Infantil", imagenes: ["img/torneofinfantil.jpeg", "img/reparacion.jpeg"], texto: "2da edición del Torneo Interprovincial y nivelación de cancha con la Municipalidad de San Pedro." },
+            { id: "hinchada", categoria: "El Fortín", titulo: "¡La Hinchada más Linda!", imagenes: ["img/hinchada2.jpg", "img/lobosp.jpeg"], texto: "El aliento incondicional de nuestra gente." },
+            { id: "jsolidaria", categoria: "El Fortín", titulo: "Jornadas Solidarias y Fogón Día del Maestro", imagenes: ["img/FOGON.jpeg", "img/donacionhosp.jpg"], texto: "Fogón del Día del Maestro y donaciones al hospital." },
+            { id: "sintetica", categoria: "Servicios", titulo: "Cancha Sintética - La Sintética del Lobo", imagenes: ["img/sintetica.jpg", "img/sinteticalobo.jpeg"], texto: "Alquiler de cancha sintética.", botonTexto: "Reservá tu turno aquí", botonLink: "https://wa.me", esWhatsapp: true },
+            { id: "voley", categoria: "Disciplinas", titulo: "Vóley Femenino (Las Lobitas)", imagenes: ["img/voley.jpeg"], texto: "Lunes y miércoles de 16:00 a 19:30 hs." },
+            { id: "localalquiler", categoria: "Servicios", titulo: "Locales Comerciales en Alquiler", imagenes: ["img/localalquiler.jpg"], texto: "Espacios disponibles.", botonTexto: "Consultar disponibilidad", botonLink: "https://wa.me", esWhatsapp: true },
+            { id: "pileta", categoria: "Servicios", titulo: "La Pileta del Lobo - A Pleno", imagenes: ["img/pileta2.jpg", "img/piletabaner.jpg"], texto: "Asadores, quinchos y buffet. Entrada: $5000", botonTexto: "Más información", botonLink: "https://wa.me", esWhatsapp: true },
+            { id: "tienda", categoria: "Tienda Oficial", titulo: "Tienda del Lobo", imagenes: ["img/camiseta.jpg"], texto: "Indumentaria oficial.", botonTexto: "Comprar camiseta", botonLink: "https://wa.me", esWhatsapp: true }
+        ];
+
+        const AUSPICIANTES = [
+            { nombre: "La Cantina", imagen: "img/lacantina.jpg" },
+            { nombre: "El Kioskito", imagen: "img/kioskito.jpeg" },
+            { nombre: "El Obrero", imagen: "img/elobrero.jpg" },
+            { nombre: "Unithed", imagen: "img/unithed.jpg" },
+            { nombre: "Vía Cargo Jujuy", imagen: "img/viacargojujuy.jpg" }
+        ];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const contenedorNoticias = document.getElementById("contenedor-noticias");
+            const contenedorAuspiciantes = document.getElementById("contenedor-auspiciantes");
+            const footerSponsors = document.getElementById("footer-sponsors");
+
+            NOTICIAS.forEach(item => {
+                const card = document.createElement("article");
+                card.id = item.id;
+                card.className = "noticia" + (item.destacado ? " destacada" : "");
+                const claseGaleria = item.imagenes.length > 1 ? "galeria-doble" : "galeria-unica";
+                const imagenesHTML = item.imagenes.map(src => '<div class="marco-img"><img src="' + src + '" alt="' + item.titulo + '" loading="lazy" class="img-ampliable"></div>').join("");
+                const botonHTML = item.botonTexto ? '<a href="' + item.botonLink + '" target="_blank" rel="noopener noreferrer" class="btn-accion ' + (item.esWhatsapp ? "btn-whatsapp" : "") + '">' + item.botonTexto + '</a>' : "";
+                card.innerHTML = '<span class="etiqueta-categoria">' + item.categoria + '</span><h3>' + item.titulo + '</h3><div class="' + claseGaleria + '">' + imagenesHTML + '</div>' + (item.texto ? '<p>' + item.texto + '</p>' : '') + botonHTML;
+                contenedorNoticias.appendChild(card);
+            });
+
+            AUSPICIANTES.forEach(sponsor => {
+                const divAside = document.createElement("div");
+                divAside.className = "auspiciante";
+                divAside.innerHTML = '<img src="' + sponsor.imagen + '" alt="' + sponsor.nombre + '" loading="lazy">';
+                contenedorAuspiciantes.appendChild(divAside);
+                const imgFooter = document.createElement("img");
+                imgFooter.src = sponsor.imagen; imgFooter.alt = sponsor.nombre; imgFooter.className = "sponsor-img"; imgFooter.loading = "lazy";
+                footerSponsors.appendChild(imgFooter);
+            });
+
+            const btnMenu = document.getElementById("btn-menu");
+            const navPrincipal = document.getElementById("nav-principal");
+            const detalles = document.querySelectorAll("nav details");
+            btnMenu.addEventListener("click", () => navPrincipal.classList.toggle("abierto"));
+            detalles.forEach(detalle => {
+                detalle.addEventListener("toggle", () => { if (detalle.open) { detalles.forEach(otro => { if (otro !== detalle) otro.removeAttribute("open"); }); } });
+            });
+            document.addEventListener("click", (e) => { if (!e.target.closest("nav")) { detalles.forEach(d => d.removeAttribute("open")); } });
+            document.querySelectorAll("nav a").forEach(enlace => { enlace.addEventListener("click", () => { navPrincipal.classList.remove("abierto"); detalles.forEach(d => d.removeAttribute("open")); }); });
+
+            const modal = document.getElementById("visor-modal");
+            const imgAmpliada = document.getElementById("imagen-ampliada");
+            const btnCerrar = document.getElementById("cerrar-visor");
+            document.addEventListener("click", (e) => { if (e.target.classList.contains("img-ampliable")) { imgAmpliada.src = e.target.src; modal.classList.add("activo"); } });
+            const cerrarModal = () => modal.classList.remove("activo");
+            btnCerrar.addEventListener("click", cerrarModal);
+            modal.addEventListener("click", (e) => { if (e.target === modal) cerrarModal(); });
+            document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarModal(); });
+        });
+    </script>
+</body>
+</html>
