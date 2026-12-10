@@ -101,11 +101,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.key === "Escape") cerrarModal();
     });
 
-        // Cerrar submenús al hacer clic fuera del menú
+    // Cerrar submenús al hacer clic fuera del menú
     document.addEventListener("click", (e) => {
         if (!e.target.closest("nav")) {
             detalles.forEach(d => d.removeAttribute("open"));
         }
     });
-
 });

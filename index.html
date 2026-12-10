@@ -78,8 +78,37 @@
         <div class="footer-bottom"><p>© 2026 Club Sociedad Tiro y Gimnasia. Todos los derechos reservados.</p></div>
     </footer>
     <script>
-        const NOTICIAS = [
-            { id: "autoridades", categoria: "El Club", titulo: "Nueva Comisión Directiva en Sociedad de Tiro y Gimnasia", imagenes: ["img/comisionnueva.jpg"], texto: "Nueva etapa con Fabián Miguelez (Presidente), Sergio Juarez (Vicepresidente), Adriana Barba (Secretaria), Carolina Cruz (Pro Secretaria), Beatriz Correa (Tesorera), Virginia Romero (Pro Tesorera) y Carolina Moisés (Vocal 1ra).", destacado: true },
+      const NOTICIAS = [
+            { id: "autoridades", 
+                categoria: "El Club", 
+                titulo: "Nueva Comisión Directiva en Sociedad de Tiro y Gimnasia", 
+                imagenes: ["img/comisionnueva.jpg","img/comision2.jpeg","img/comision3.jpeg"], 
+                texto: "Nueva etapa con Fabián Miguelez (Presidente), Sergio Juarez (Vicepresidente), Adriana Barba (Secretaria), Carolina Cruz (Pro Secretaria), Beatriz Correa (Tesorera), Virginia Romero (Pro Tesorería) y Carolina Moisés (Vocal 1ra).",
+                textoExtra: "Una nueva etapa comienza para el Lobo Sampedreño, con el compromiso de seguir fortaleciendo nuestra institución. ", 
+                destacado: true },
+            
+            {id: "cena-blanca2026",
+                categoria:"El Fortin",
+                titulo:"Cena Blanca 2026 - Una Velada Inolvidable",
+                imagenes:["img/cenablanca26.jpeg"],
+                texto:"Nuevamente, las instalaciones de nuestra institución abrieron sus puertas para recibir a la Cena Blanca, consolidándose como un punto de encuentro clásico para este festejo tan esperado por la promoción.Es una gran alegría poner nuestra casa a disposición y ser parte de este momento único en el que los estudiantes cierran su etapaescolar rodeados de emociones.",
+              
+                textoExtra:"¡Felicitaciones a todos los egresados y los mejores deseos para el futuro que comienzan!",
+                destacado:true
+            },
+
+            {id:"finfantil-torneo",categoria:"Futbol Infantil", titulo:"Torneo Interprovincial de Fútbol Infantil 2da Edicion " ,imagenes:["img/tinfantilfinal.jpg"],texto:"¡Cerramos una edición inolvidable de nuestro Torneo Interprovincial de Fútbol Infantil! 🏆⚽ Nos quedamos con el corazón lleno de alegría tras vivir dos jornadas mágicas a puro deporte y amistad.¡Gracias por elegirnos y compartir esta hermosa pasión! ¡Nos volvemos a encontrar en la próxima edición!",destacado: true},
+
+ 
+
+            {id:"gartisticanot",
+                categoria:"Disciplinas",
+                titulo:"GRAN ACTUACIÓN EN EL REGIONAL DE GIMNASIA ARTÍSTICA 🏆",
+                imagenes:["img/gatorneo.jpeg"], texto:"La Escuela de Gimnasia participó del Torneo Regional de Gimnasia Artística, realizado el 21 de noviembre en Ledesma, con excelentes resultados.",
+                destacado: true},
+                
+            { id: "voley", categoria: "Disciplinas", titulo: "Voley Femenino - Las Chicas pasaron a Semi - Felicitaciones", imagenes: ["img/voleysemi.jpeg"], texto: "Merecido refrigerio", destacado: true },
+            { id: "voley-horarios", categoria: "Disciplinas", titulo: "Vóley Femenino (Las Lobitas)", imagenes: ["img/voley.jpeg", "img/voleyF.jfif"], texto: "Lunes y miércoles de 16:00 a 19:30 hs.",destacado:true },
             { id: "historia", categoria: "El Club", titulo: "112 Años de Historia y Pasión", imagenes: ["img/historia.jpg", "img/112A.jpg"], texto: "Fundado el 14 de junio de 1914 en el antiguo Teatro Mitre de San Pedro.", destacado: true },
             { id: "campodejuego", categoria: "El Club", titulo: "El Campo de Juego", imagenes: ["img/cancha11.jpg"], texto: "\"El Fortín del Barrio Belgrano: donde la pasión, la historia y la emoción se viven desde 1914.\"" },
             { id: "fprimera", categoria: "Fútbol", titulo: "Cuerpo Técnico y Primera División | Torneo Apertura", imagenes: ["img/cuerpotecnico_apertura.jfif", "img/primeradiv.jfif"], texto: "DT: Manolo \"Pato\" Solís | Ayudante: Sebastián Enciso | PF: Esteban Noseda | Entrenador de arquero: Federico Romero." },
@@ -96,11 +125,12 @@
             { id: "hinchada", categoria: "El Fortín", titulo: "¡La Hinchada más Linda!", imagenes: ["img/hinchada2.jpg", "img/lobosp.jpeg"], texto: "El aliento incondicional de nuestra gente." },
             { id: "jsolidaria", categoria: "El Fortín", titulo: "Jornadas Solidarias y Fogón Día del Maestro", imagenes: ["img/FOGON.jpeg", "img/donacionhosp.jpg"], texto: "Fogón del Día del Maestro y donaciones al hospital." },
             { id: "sintetica", categoria: "Servicios", titulo: "Cancha Sintética - La Sintética del Lobo", imagenes: ["img/sintetica.jpg", "img/sinteticalobo.jpeg"], texto: "Alquiler de cancha sintética.", botonTexto: "Reservá tu turno aquí", botonLink: "https://wa.me", esWhatsapp: true },
-            { id: "voley", categoria: "Disciplinas", titulo: "Vóley Femenino (Las Lobitas)", imagenes: ["img/voley.jpeg"], texto: "Lunes y miércoles de 16:00 a 19:30 hs." },
             { id: "localalquiler", categoria: "Servicios", titulo: "Locales Comerciales en Alquiler", imagenes: ["img/localalquiler.jpg"], texto: "Espacios disponibles.", botonTexto: "Consultar disponibilidad", botonLink: "https://wa.me", esWhatsapp: true },
             { id: "pileta", categoria: "Servicios", titulo: "La Pileta del Lobo - A Pleno", imagenes: ["img/pileta2.jpg", "img/piletabaner.jpg"], texto: "Asadores, quinchos y buffet. Entrada: $5000", botonTexto: "Más información", botonLink: "https://wa.me", esWhatsapp: true },
             { id: "tienda", categoria: "Tienda Oficial", titulo: "Tienda del Lobo", imagenes: ["img/camiseta.jpg"], texto: "Indumentaria oficial.", botonTexto: "Comprar camiseta", botonLink: "https://wa.me", esWhatsapp: true }
         ];
+
+
 
         const AUSPICIANTES = [
             { nombre: "La Cantina", imagen: "img/lacantina.jpg" },
@@ -119,12 +149,37 @@
                 const card = document.createElement("article");
                 card.id = item.id;
                 card.className = "noticia" + (item.destacado ? " destacada" : "");
-                const claseGaleria = item.imagenes.length > 1 ? "galeria-doble" : "galeria-unica";
-                const imagenesHTML = item.imagenes.map(src => '<div class="marco-img"><img src="' + src + '" alt="' + item.titulo + '" loading="lazy" class="img-ampliable"></div>').join("");
+
+                const usaVerMas = item.imagenes.length > 2 || item.textoExtra;
+
+                let imagenesHTML = "";
+                let verMasHTML = "";
+
+                if (usaVerMas) {
+                    imagenesHTML = '<div class="galeria-unica"><div class="marco-img"><img src="' + item.imagenes.at(0) + '" alt="' + item.titulo + '" loading="lazy" class="img-ampliable"></div></div>';
+
+                    const fotosExtra = item.imagenes.slice(1);
+                    const claseExtra = fotosExtra.length > 1 ? "galeria-doble" : "galeria-unica";
+                    const htmlFotosExtra = fotosExtra.length > 0
+                        ? '<div class="' + claseExtra + '" style="margin-top:10px;">' + fotosExtra.map(src => '<div class="marco-img"><img src="' + src + '" alt="' + item.titulo + '" loading="lazy" class="img-ampliable"></div>').join("") + '</div>'
+                        : '';
+
+                    verMasHTML = '<details style="margin: 10px 0;"><summary style="cursor:pointer; color:#1d4ed8; font-weight:bold;">Ver más</summary><div style="margin-top:10px;">' +
+                                 (item.textoExtra ? '<p>' + item.textoExtra + '</p>' : '') +
+                                 htmlFotosExtra +
+                                 '</div></details>';
+                } else {
+                    const claseGaleria = item.imagenes.length > 1 ? "galeria-doble" : "galeria-unica";
+                    imagenesHTML = '<div class="' + claseGaleria + '">' + item.imagenes.map(src => '<div class="marco-img"><img src="' + src + '" alt="' + item.titulo + '" loading="lazy" class="img-ampliable"></div>').join("") + '</div>';
+                }
+
                 const botonHTML = item.botonTexto ? '<a href="' + item.botonLink + '" target="_blank" rel="noopener noreferrer" class="btn-accion ' + (item.esWhatsapp ? "btn-whatsapp" : "") + '">' + item.botonTexto + '</a>' : "";
-                card.innerHTML = '<span class="etiqueta-categoria">' + item.categoria + '</span><h3>' + item.titulo + '</h3><div class="' + claseGaleria + '">' + imagenesHTML + '</div>' + (item.texto ? '<p>' + item.texto + '</p>' : '') + botonHTML;
+
+                card.innerHTML = '<span class="etiqueta-categoria">' + item.categoria + '</span><h3>' + item.titulo + '</h3>' + imagenesHTML + (item.texto ? '<p>' + item.texto + '</p>' : '') + verMasHTML + botonHTML;
                 contenedorNoticias.appendChild(card);
             });
+
+    
 
             AUSPICIANTES.forEach(sponsor => {
                 const divAside = document.createElement("div");
